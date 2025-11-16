@@ -6,20 +6,20 @@ J is a statically-typed, VM-based language **designed from the ground up to be e
 
 ## Design Philosophy: Embedding First
 
-J is fundamentally an **embeddable language**, similar to how JavaScript is embedded in browsers and other programs. The language itself provides only a minimal core with intrinsic operations (`@something()`), and the **host program provides the standard library**.
+J is fundamentally an **embeddable language**, similar to how JavaScript is embedded in browsers and other programs. The language itself provides only a minimal core with intrinsic operations (`@something()`), and the **host program provides runtime APIs**.
 
 **The embedding model:**
 - Multiple VM instances can share a single pool (in readonly mode for safe concurrent access)
 - A single VM instance can manage multiple pools
 - Pools can contain closures and be passed or copied between VM instances
 - Per-pool garbage collection control for fine-grained memory management
-- Host program injects standard library functions and capabilities
+- Host program injects runtime APIs and capabilities
 
-**For standalone use**, J comes with the **Aether runtime** that acts as the standard library provider - similar to how Node.js and Deno provide runtime environments for JavaScript. This makes J practical for general-purpose programming while maintaining its embedding-focused architecture.
+**For standalone use**, J comes with the **Aether runtime** that provides runtime APIs - similar to how Node.js and Deno provide runtime environments for JavaScript. This makes J practical for general-purpose programming while maintaining its embedding-focused architecture.
 
 ## Philosophy
 
-- **Embedding by design** - Minimal core, host-provided standard library
+- **Embedding by design** - Minimal core, host-provided runtime APIs
 - **Developer productivity first** - Ergonomic syntax when paired with a runtime
 - **Type safety without ceremony** - Strong type inference, minimal annotations
 - **Flexible deployment** - Embedded scripting or standalone with Aether runtime
@@ -31,7 +31,7 @@ J is fundamentally an **embeddable language**, similar to how JavaScript is embe
 - **Rich type system** - Generics, higher-kinded types, traits, pattern matching
 - **Lightweight concurrency** - Goroutine-style green threads, actor model support
 - **Multi-pool VM architecture** - Flexible memory isolation and sharing between instances
-- **Minimal core, extensible runtime** - Only intrinsics in core, stdlib from host/runtime
+- **Minimal core, extensible runtime** - Only intrinsics in core, APIs from host/runtime
 - **Incremental compilation** - Fast iteration with compile caching
 
 ## When to Use J
@@ -62,7 +62,7 @@ J and K together form a **minimal but complete** programming environment.
 - Application plugins
 
 **K handles the foundation:**
-- The Aether runtime that provides J's standard library
+- The Aether runtime that provides J's runtime APIs
 - Host programs that embed J (game engines, applications, etc.)
 - Operating system kernels
 - Device drivers
